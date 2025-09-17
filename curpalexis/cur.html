@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de CURP</title>
+
+<style>
+    /* Estilo del cuerpo de la página */
+    body {
+        font-family: 'Verdana', sans-serif; /* Cambiar fuente aquí */
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4); /* Cambiar colores de fondo */
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh; /* Altura total de la pantalla */
+    }
+
+    /* Contenedor principal del formulario */
+    .container {
+        background-color: #fff; /* Cambiar color de fondo del cuadro */
+        padding: 25px 30px; /* Cambiar tamaño del cuadro (padding interno) */
+        border-radius: 15px; /* Cambiar redondeo de esquinas */
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2); /* Cambiar sombra del cuadro */
+        width: 450px; /* Cambiar ancho del cuadro */
+    }
+
+    /* Título principal */
+    h1 {
+        text-align: center;
+        color: #ff6f61; /* Cambiar color del título */
+        margin-bottom: 20px;
+    }
+
+    /* Tabla del formulario */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 10px; /* Cambiar tamaño de celdas */
+        border: 1px solid #ff6f61; /* Cambiar color del borde */
+        text-align: center;
+    }
+
+    th {
+        background-color: #ff6f61; /* Cambiar color de encabezado */
+        color: #fff; /* Cambiar color de texto del encabezado */
+    }
+
+    td {
+        background-color: #ffe5e0; /* Cambiar color de fondo de las celdas */
+    }
+
+    /* Inputs, select y botón */
+    input, select, button {
+        width: 100%; /* Cambiar ancho de los cuadros */
+        padding: 8px; /* Cambiar tamaño de los cuadros de texto */
+        margin-top: 5px;
+        margin-bottom: 5px;
+        border-radius: 5px; /* Cambiar redondeo de inputs */
+        border: 1px solid #ccc; /* Cambiar color del borde */
+        box-sizing: border-box;
+        font-size: 14px; /* Cambiar tamaño de fuente de los inputs */
+    }
+
+    button {
+        background-color: #ff6f61; /* Cambiar color de fondo del botón */
+        color: #fff; /* Cambiar color de texto del botón */
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #e65b50; /* Cambiar color de botón al pasar mouse */
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Generador de CURP</h1>
+    <table>
+        <!-- FILA DE NOMBRES -->
+        <tr>
+            <th>Nombre(s)</th>
+            <th>Apellido Paterno</th>
+            <th>Apellido Materno</th>
+        </tr>
+        <tr>
+            <!-- CUADROS DE TEXTO PARA NOMBRE Y APELLIDOS -->
+            <td><input type="text" id="nombre" placeholder="Ej: JUAN"></td> <!-- Aquí se modifica el placeholder del nombre -->
+            <td><input type="text" id="apellidoP" placeholder="Ej: PEREZ"></td> <!-- Aquí se modifica el placeholder del apellido paterno -->
+            <td><input type="text" id="apellidoM" placeholder="Ej: LOPEZ"></td> <!-- Aquí se modifica el placeholder del apellido materno -->
+        </tr>
+
+        <!-- FILA DE FECHA DE NACIMIENTO -->
+        <tr>
+            <th colspan="3">Fecha de Nacimiento</th>
+        </tr>
+        <tr>
+            <td colspan="3"><input type="date" id="fechaNac"></td> <!-- Aquí se puede cambiar el tipo de input si quieres otro formato -->
+        </tr>
+
+        <!-- FILA DE SEXO Y ESTADO -->
+        <tr>
+            <th>Sexo</th>
+            <th colspan="2">Estado</th>
+        </tr>
+        <tr>
+            <td>
+                <select id="sexo"> <!-- Modificar opciones de sexo aquí -->
+                    <option value="">-- Selecciona --</option>
+                    <option value="H">Hombre</option>
+                    <option value="M">Mujer</option>
+                </select>
+            </td>
+            <td colspan="2">
+                <select id="estado"> <!-- Modificar lista de estados aquí -->
+                    <option value="">-- Selecciona Estado --</option>
+                    <!-- Lista completa de estados -->
+                    <option value="AS">Aguascalientes</option>
+                    <option value="BC">Baja California</option>
+                    <option value="BS">Baja California Sur</option>
+                    <option value="CC">Campeche</option>
+                    <option value="CL">Coahuila</option>
+                    <option value="CM">Colima</option>
+                    <option value="CS">Chiapas</option>
+                    <option value="CH">Chihuahua</option>
+                    <option value="DF">Ciudad de México</option>
+                    <option value="DG">Durango</option>
+                    <option value="GT">Guanajuato</option>
+                    <option value="GR">Guerrero</option>
+                    <option value="HG">Hidalgo</option>
+                    <option value="JC">Jalisco</option>
+                    <option value="MC">México</option>
+                    <option value="MN">Michoacán</option>
+                    <option value="MS">Morelos</option>
+                    <option value="NT">Nayarit</option>
+                    <option value="NL">Nuevo León</option>
+                    <option value="OC">Oaxaca</option>
+                    <option value="PL">Puebla</option>
+                    <option value="QT">Querétaro</option>
+                    <option value="QR">Quintana Roo</option>
+                    <option value="SP">San Luis Potosí</option>
+                    <option value="SL">Sinaloa</option>
+                    <option value="SR">Sonora</option>
+                    <option value="TC">Tabasco</option>
+                    <option value="TS">Tamaulipas</option>
+                    <option value="TL">Tlaxcala</option>
+                    <option value="VZ">Veracruz</option>
+                    <option value="YN">Yucatán</option>
+                    <option value="ZS">Zacatecas</option>
+                    <option value="NE">Nacido en el Extranjero</option>
+                </select>
+            </td>
+        </tr>
+
+        <!-- BOTÓN PARA GENERAR CURP -->
+        <tr>
+            <td colspan="3">
+                <button onclick="generarCURP()">Generar CURP</button> <!-- Aquí se puede cambiar texto del botón -->
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- Librería QRCode.js -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+<script>
+function generarCURP() {
+    // OBTENER DATOS DE LOS CUADROS DE TEXTO Y SELECTS
+    const nombre = document.getElementById('nombre').value.toUpperCase(); // Modificar para permitir minúsculas o mayúsculas
+    const apellidoP = document.getElementById('apellidoP').value.toUpperCase();
+    const apellidoM = document.getElementById('apellidoM').value.toUpperCase();
+    const fecha = document.getElementById('fechaNac').value; // Formato YYYY-MM-DD
+    const sexo = document.getElementById('sexo').value; // Cambiar valores H/M si quieres
+    const estado = document.getElementById('estado').value; // Cambiar abreviatura de estados si quieres
+
+    // VALIDAR QUE TODOS LOS CAMPOS ESTÉN LLENOS
+    if(!nombre || !apellidoP || !apellidoM || !fecha || !sexo || !estado){
+        alert("Por favor completa todos los campos."); // Cambiar mensaje de validación aquí
+        return;
+    }
+
+    // CALCULAR CURP
+    const [año, mes, dia] = fecha.split('-'); // Dividir fecha
+    const año2 = año.slice(2); // Tomar últimos 2 dígitos del año
+    const vocalInterna = apellidoP.slice(1).match(/[AEIOU]/)?.[0] || 'X'; // Cambiar si quieres otra regla de vocal interna
+    const curp = apellidoP[0] + vocalInterna + apellidoM[0] + nombre[0] +
+                 año2 + mes + dia + sexo + estado + 'XXXX'; // Modificar fórmula CURP si deseas
+
+    // ABRIR NUEVA VENTANA CON HOJA OFICIAL DE CURP
+    const nuevaVentana = window.open("", "_blank", "width=700,height=900"); // Cambiar tamaño ventana
+    nuevaVentana.document.write(`
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <title>Constancia de CURP</title>
+            <style>
+                body { font-family: Arial, sans-serif; padding: 30px; background: #f9f9f9; } /* Cambiar estilo de hoja */
+                .hoja { border: 2px solid #000; padding: 20px; background: #fff; border-radius: 10px; } /* Cambiar bordes y fondo */
+                h2 { text-align: center; color: #2e7d32; } /* Cambiar color y tamaño del título */
+                .datos { margin-top: 20px; font-size: 16px; } /* Cambiar tamaño y margen de los datos */
+                .datos p { margin: 5px 0; }
+                .qr { text-align: center; margin-top: 20px; } /* Cambiar tamaño y posición del QR */
+            </style>
+        </head>
+        <body>
+            <div class="hoja">
+                <h2>Constancia de CURP</h2>
+                <!-- SE INSERTAN LOS DATOS INGRESADOS -->
+                <div class="datos">
+                    <p><b>Nombre:</b> ${nombre} ${apellidoP} ${apellidoM}</p>
+                    <p><b>Fecha de Nacimiento:</b> ${dia}/${mes}/${año}</p>
+                    <p><b>Sexo:</b> ${sexo == "H" ? "Hombre" : "Mujer"}</p>
+                    <p><b>Estado:</b> ${estado}</p>
+                    <p><b>CURP:</b> <span style="color:#d32f2f;">${curp}</span></p>
+                </div>
+                <!-- CUADRO DE QR -->
+                <div class="qr" id="qrCodeNuevo"></div>
+            </div>
+            <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"><\/script>
+            <script>
+                // GENERAR CÓDIGO QR CON LA INFORMACIÓN DE LA CURP
+                new QRCode(document.getElementById("qrCodeNuevo"), {
+                    text: "CURP: ${curp}\\nNombre: ${nombre} ${apellidoP} ${apellidoM}\\nNacimiento: ${fecha}\\nSexo: ${sexo}\\nEstado: ${estado}",
+                    width: 150, // Cambiar ancho del QR
+                    height: 150 // Cambiar alto del QR
+                });
+            <\/script>
+        </body>
+        </html>
+    `);
+    nuevaVentana.document.close();
+}
+</script>
+
+</body>
+</html>
